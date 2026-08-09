@@ -1,19 +1,52 @@
-Esoteric Ebb Korean Patch
+# Esoteric Ebb Korean Patch Full Package
 
-Install
-1. Extract this package into the game folder, or run install_patch.ps1 with the game folder path.
-2. Required result files:
-   - BepInEx\plugins\EsotericEbbTranslationLoader\EsotericEbb.TranslationLoader.dll
-   - Esoteric Ebb_Data\StreamingAssets\TranslationPatch\translations.json
-   - Esoteric Ebb_Data\StreamingAssets\TranslationPatch\runtime_lexicon.json
-   - Esoteric Ebb_Data\StreamingAssets\TranslationPatch\fonts\NotoSansCJKkr-Regular.otf
-   - Esoteric Ebb_Data\StreamingAssets\TranslationPatch\localizationtexts\UIElements.txt
-   - Esoteric Ebb_Data\StreamingAssets\TranslationPatch\textassets\LL_ZombieCheck.txt
-3. Run the game once.
+## What This Package Includes
+- Full BepInEx runtime for this game
+- Translation loader plugin
+- Korean patch data
+- Bundled Korean font fallback
+- dotnet runtime files required by the current BepInEx setup
 
-Notes
-- This package excludes source-text conflicts that cannot be resolved safely by the runtime loader.
-- This package includes a bundled Korean font fallback for improved readability.
-- This package can override static localization text tables such as menu/UI CSV resources.
-- This package can also override extracted Ink/TextAsset JSON payloads by asset key.
-- Check BepInEx\LogOutput.log after launch.
+## Install
+1. Close the game completely.
+2. Extract this zip file.
+3. Copy every file and folder from the extracted package into the game folder.
+4. Allow overwrite when prompted.
+5. Launch the game once.
+
+Target game folder example:
+- C:\Program Files (x86)\Steam\steamapps\common\Esoteric Ebb
+
+## Included Root Files
+- .doorstop_version
+- doorstop_config.ini
+- winhttp.dll
+- dotnet\...
+- BepInEx\...
+- Esoteric Ebb_Data\StreamingAssets\TranslationPatch\translations.json
+- Esoteric Ebb_Data\StreamingAssets\TranslationPatch\fonts\NotoSansCJKkr-Regular.otf
+- Esoteric Ebb_Data\StreamingAssets\TranslationPatch\localizationtexts\*.txt
+
+## Verify
+1. Start the game.
+2. Open:
+   - BepInEx\LogOutput.log
+3. Confirm lines similar to:
+   - Loaded translation file:
+   - EsotericEbb Translation Loader loaded.
+
+## Uninstall
+Delete or restore these:
+- .doorstop_version
+- doorstop_config.ini
+- winhttp.dll
+- dotnet
+- BepInEx
+- Esoteric Ebb_Data\StreamingAssets\TranslationPatch\translations.json
+- Esoteric Ebb_Data\StreamingAssets\TranslationPatch\build_report.json
+
+If you already had your own BepInEx setup, restore your previous files instead of deleting blindly.
+
+## Notes
+- This is the easiest distribution format because the user does not need to install BepInEx separately.
+- Logs and caches are not included.
